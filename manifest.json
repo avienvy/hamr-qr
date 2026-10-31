@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "ha.mr QR Maker",
+  "version": "1.0.0",
+  "description": "Compresses a link with ha.mr and encodes exactly that compressed link into a QR code and copyable text.",
+  "permissions": ["activeTab"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "hamr-qr@malice.dev",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "action": {
+    "default_title": "ha.mr QR Maker",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

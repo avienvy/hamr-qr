@@ -1,0 +1,230 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --fg: #1c2322;
+  --muted: #6b7573;
+  --card: #ffffff;
+  --border: #e2e6e5;
+  --accent: #148c7c;
+  --accent-fg: #ffffff;
+  --accent-soft: #d8f0ec;
+  --danger: #c0392b;
+  --danger-bg: #fce8e8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151a19;
+    --fg: #e8edec;
+    --muted: #879693;
+    --card: #1e2625;
+    --border: #2c3634;
+    --accent: #3bc9b0;
+    --accent-fg: #06201c;
+    --accent-soft: #17322e;
+    --danger: #ff8a7a;
+    --danger-bg: #2c1818;
+  }
+}
+
+html, body { margin: 0; }
+
+body {
+  width: 360px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- header ---------- */
+.app-header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.app-logo {
+  border-radius: 6px;
+}
+
+.app-title h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.app-title p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---------- main ---------- */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.field-label .hint {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ---------- text input ---------- */
+.text-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.text-input:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.text-input.mono {
+  font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  font-size: 11px;
+}
+
+/* ---------- row ---------- */
+.input-row {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+/* ---------- tab icon button ---------- */
+.icon-button {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 120ms;
+}
+.icon-button:hover { background: var(--accent-soft); color: var(--fg); }
+.icon-button:active { transform: scale(0.96); }
+.icon-button svg { display: block; }
+
+/* ---------- generic button ---------- */
+.button {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 120ms;
+  white-space: nowrap;
+}
+.button:hover { border-color: var(--accent); }
+.button:active { transform: scale(0.97); }
+.button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.button.primary:hover { filter: brightness(1.08); }
+.button.primary:active { filter: brightness(0.92); transform: scale(0.97); }
+
+/* ---------- error ---------- */
+.error {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  margin: 0;
+}
+[hidden] { display: none !important; }
+
+/* ---------- result block ---------- */
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.qr-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 8px;
+}
+
+.qr-canvas {
+  width: 100%;
+  max-width: 280px;
+  display: block;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+
+.status {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 4px 0 6px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.actions .button { flex: 0 1 auto; }
+
+/* ---------- footer ---------- */
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.app-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.app-footer a:hover { text-decoration: underline; }
