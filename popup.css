@@ -4,70 +4,48 @@
 
 :root {
   color-scheme: light dark;
-  --bg: #f6f7f9;
-  --fg: #1c2322;
-  --muted: #6b7573;
+  --bg: #edf3fa;
+  --fg: #213242;
+  --muted: #5f768c;
   --card: #ffffff;
-  --border: #e2e6e5;
-  --accent: #148c7c;
-  --accent-fg: #ffffff;
-  --accent-soft: #d8f0ec;
-  --danger: #c0392b;
+  --border: #cfdff0;
+  --accent: #a8cced;
+  --accent-dark: #3e7cb5;
+  --accent-fg: #14304d;
+  --accent-soft: #d9eaf8;
+  --danger: #b03a2e;
   --danger-bg: #fce8e8;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #151a19;
-    --fg: #e8edec;
-    --muted: #879693;
-    --card: #1e2625;
-    --border: #2c3634;
-    --accent: #3bc9b0;
-    --accent-fg: #06201c;
-    --accent-soft: #17322e;
+    --bg: #141d27;
+    --fg: #e3edf5;
+    --muted: #93a9bd;
+    --card: #1b2836;
+    --border: #2b3d52;
+    --accent: #7fb2dc;
+    --accent-dark: #a8cced;
+    --accent-fg: #10233a;
+    --accent-soft: #22374d;
     --danger: #ff8a7a;
     --danger-bg: #2c1818;
   }
 }
 
-html, body { margin: 0; }
+/* NOTE: fixed px only on the root — never vw/%/overflow here. In a real
+   extension popup the viewport size is derived from the content, so
+   relative units on html/body collapse the popup to min-content width. */
+html, body { margin: 0; width: 300px; }
 
 body {
-  width: 360px;
+  padding: 12px;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 13px;
   line-height: 1.45;
   color: var(--fg);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
-}
-
-/* ---------- header ---------- */
-.app-header {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 12px;
-}
-
-.app-logo {
-  border-radius: 6px;
-}
-
-.app-title h1 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.app-title p {
-  margin: 0;
-  font-size: 11px;
-  color: var(--muted);
 }
 
 /* ---------- main ---------- */
@@ -84,15 +62,9 @@ body {
   color: var(--muted);
   margin-bottom: 2px;
 }
-.field-label .hint {
-  font-weight: 400;
-  color: var(--muted);
-  font-size: 11px;
-}
 
 /* ---------- text input ---------- */
 .text-input {
-  flex: 1 1 auto;
   min-width: 0;
   border: 1px solid var(--border);
   background: var(--card);
@@ -105,7 +77,7 @@ body {
 
 .text-input:focus {
   outline: 2px solid var(--accent-soft);
-  border-color: var(--accent);
+  border-color: var(--accent-dark);
 }
 
 .text-input.mono {
@@ -120,25 +92,7 @@ body {
   gap: 6px;
   margin-bottom: 4px;
 }
-
-/* ---------- tab icon button ---------- */
-.icon-button {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--muted);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: 120ms;
-}
-.icon-button:hover { background: var(--accent-soft); color: var(--fg); }
-.icon-button:active { transform: scale(0.96); }
-.icon-button svg { display: block; }
+.input-row .text-input { flex: 1 1 auto; width: auto; }
 
 /* ---------- generic button ---------- */
 .button {
@@ -155,11 +109,11 @@ body {
   transition: 120ms;
   white-space: nowrap;
 }
-.button:hover { border-color: var(--accent); }
+.button:hover { border-color: var(--accent-dark); }
 .button:active { transform: scale(0.97); }
 .button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
-.button.primary:hover { filter: brightness(1.08); }
-.button.primary:active { filter: brightness(0.92); transform: scale(0.97); }
+.button.primary:hover { filter: brightness(1.05); }
+.button.primary:active { filter: brightness(0.95); transform: scale(0.97); }
 
 /* ---------- error ---------- */
 .error {
@@ -184,15 +138,15 @@ body {
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 10px;
+  padding: 8px;
   display: flex;
   justify-content: center;
-  margin: 4px 0 8px;
+  margin: 4px 0 6px;
 }
 
 .qr-canvas {
-  width: 100%;
-  max-width: 280px;
+  width: 224px;
+  max-width: 224px;
   display: block;
   aspect-ratio: 1;
   image-rendering: pixelated;
@@ -201,30 +155,26 @@ body {
 .status {
   font-size: 11px;
   color: var(--muted);
-  margin: 4px 0 6px;
+  margin: 2px 0 4px;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 .actions .button { flex: 0 1 auto; }
 
-/* ---------- footer ---------- */
-.app-footer {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 14px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
+/* ---------- credit ---------- */
+.credit {
+  margin: 10px 0 0;
+  text-align: center;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 10px;
 }
-
-.app-footer a {
-  color: var(--accent);
+.credit a {
+  color: var(--accent-dark);
   text-decoration: none;
 }
-.app-footer a:hover { text-decoration: underline; }
+.credit a:hover { text-decoration: underline; }

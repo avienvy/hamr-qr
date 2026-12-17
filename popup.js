@@ -18,7 +18,6 @@ const U = {
   copy:   $id("copy"),
   dl:     $id("download"),
   open:   $id("open"),
-  tab:    $id("use-tab"),
 };
 
 /* ───── state ───── */
@@ -103,9 +102,7 @@ U.url.addEventListener("keydown", (e) => {
   }
 });
 
-/* "Current tab" button */
-U.tab.addEventListener("click", loadActiveTab);
-
+/* Silently prefill with the current tab's URL on open (no button needed). */
 function loadActiveTab() {
   if (!api || !api.tabs || !api.tabs.query) return;
   api.tabs

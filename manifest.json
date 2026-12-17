@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "ha.mr QR Maker",
-  "version": "1.0.0",
-  "description": "Compresses a link with ha.mr and encodes exactly that compressed link into a QR code and copyable text.",
+  "short_name": "ha.mr QR",
+  "version": "1.1.0",
+  "description": "Turn any link into a short ha.mr link and QR code. Copy, download, or open it.",
   "permissions": ["activeTab"],
   "browser_specific_settings": {
     "gecko": {

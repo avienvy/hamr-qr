@@ -67,7 +67,6 @@ Firefox-specific manifest keys (add-on `id`, `data_collection_permissions`) live
 
 ### Options
 
-- **Tab ↻ button** — re-read the current tab's URL (useful after navigating).
 - All compression runs **entirely in the popup** — no network requests, no analytics.
 
 ## Permissions

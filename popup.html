@@ -7,30 +7,11 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <header class="app-header">
-    <img class="app-logo" src="icons/icon48.png" alt="" width="40" height="40">
-    <div class="app-title">
-      <h1>ha.mr QR</h1>
-      <p>compressed link &rarr; exact QR</p>
-    </div>
-  </header>
-
   <main class="app-main">
     <label class="field-label" for="url">Link to compress</label>
-    <div class="input-row">
-      <input id="url" class="text-input" type="text"
-             placeholder="https://example.com/a/long/link?utm=..."
-             autocomplete="off" autocapitalize="off" spellcheck="false">
-      <button id="use-tab" class="icon-button" type="button"
-              title="Use the current tab's link" aria-label="Use current tab link">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
-          <path d="M1.75 6h12.5" stroke="currentColor" stroke-width="1.4"/>
-          <circle cx="4" cy="4.6" r="0.7" fill="currentColor"/>
-          <circle cx="6" cy="4.6" r="0.7" fill="currentColor"/>
-        </svg>
-      </button>
-    </div>
+    <input id="url" class="text-input" type="text"
+           placeholder="https://example.com/a/long/link?utm=..."
+           autocomplete="off" autocapitalize="off" spellcheck="false">
 
     <p id="error" class="error" role="alert" hidden></p>
 
@@ -41,9 +22,7 @@
 
       <p id="status" class="status"></p>
 
-      <label class="field-label" for="link">Compressed link
-        <span class="hint">&mdash; this exact text is in the QR</span>
-      </label>
+      <label class="field-label" for="link">Compressed link</label>
       <div class="input-row">
         <input id="link" class="text-input mono" type="text" readonly aria-label="Compressed link (QR content)">
         <button id="copy" class="button primary" type="button">Copy</button>
@@ -56,10 +35,7 @@
     </section>
   </main>
 
-  <footer class="app-footer">
-    <span>Everything runs locally</span>
-    <a href="https://ha.mr" target="_blank" rel="noreferrer">ha.mr &#8599;</a>
-  </footer>
+  <p class="credit">Uses <a href="https://ha.mr" target="_blank" rel="noreferrer">ha.mr</a> &middot; MIT</p>
 
   <script type="module" src="popup.js"></script>
 </body>
